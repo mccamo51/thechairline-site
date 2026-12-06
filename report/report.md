@@ -105,7 +105,18 @@ GitHub Pages requested a free **Let's Encrypt** certificate for `thechairline.co
 Verification from the command line:
 
 ```
-__SSL_OUTPUT__
+$ curl -sI http://thechairline.com
+HTTP/1.1 301 Moved Permanently
+Location: https://thechairline.com/
+
+$ curl -sI https://thechairline.com
+HTTP/2 200
+
+$ openssl s_client -connect thechairline.com:443 -servername thechairline.com | openssl x509 -noout -subject -issuer -dates
+subject=CN=thechairline.com
+issuer=C=US, O=Let's Encrypt, CN=YR1
+notBefore=Dec  6 14:21:27 2026 GMT
+notAfter=Mar  6 14:21:26 2027 GMT
 ```
 
 The first request returns a **301** redirect from HTTP to HTTPS. The certificate details show a valid certificate for `thechairline.com` issued by Let's Encrypt.
