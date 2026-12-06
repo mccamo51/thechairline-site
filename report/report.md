@@ -82,7 +82,18 @@ The four A records point the root domain at GitHub Pages' servers. The CNAME rec
 The domain was checked with `dig` from the command line:
 
 ```
-__DIG_OUTPUT__
+$ dig +short thechairline.com A
+185.199.109.153
+185.199.110.153
+185.199.111.153
+185.199.108.153
+
+$ dig +short www.thechairline.com
+mccamo51.github.io.
+185.199.110.153
+185.199.109.153
+185.199.111.153
+185.199.108.153
 ```
 
 The domain resolves to GitHub Pages' IP addresses, which confirms that DNS points to the hosting environment.
